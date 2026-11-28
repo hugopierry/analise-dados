@@ -12,11 +12,13 @@
 
 **Status: Em andamento**
 
-- [X] Investigar e tratar dados duplicados.
+- [ ] Investigar e tratar dados duplicados.
 - [ ] Identificar e tratar colunas redundantes.
 - [ ] Verificar valores ausentes.
 - [ ] Identificar e corrigir inconsistências.
 - [ ] Padronizar formatos e tipos de dados.
+
+
 
 ### 3. Análise exploratória dos dados (EDA)
 
