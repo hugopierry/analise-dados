@@ -28,6 +28,19 @@ print(df_concat)
 # - Para integrar três planilhas, primeiro uno duas delas e, em seguida, 
 # utilizo o DataFrame resultante para fazer a integração com a terceira planilha.
 
+duplicados = df_concat.duplicated().sum
+print(f"Dados duplicados: {duplicados}")
+
+valores_ausentes = df_concat.isna().sum
+print(f"Valores ausentes: {valores_ausentes}")
+
+limpar_duplic = df_concat.drop_duplicates(keep="first")
+print(limpar_duplic)
+
+limpar_duplic = df_concat.reset_index(drop=True)
+
+
+
 
 
 
