@@ -2,16 +2,6 @@ import pandas as pd
 
 
 df_itens = pd.read_excel(r"C:\Users\hugop\OneDrive\Desktop\Analise de Dados\dados_originais\itens.xlsx")
-df_recebimento = pd.read_excel(r"C:\Users\hugop\OneDrive\Desktop\Analise de Dados\dados_originais\recebimento.xlsx")
-df_mov = pd.read_excel(r"C:\Users\hugop\OneDrive\Desktop\Analise de Dados\dados_originais\movimentacao.xlsx")
-
-# O que aprendi:
-
-# - Criar variáveis para receber as planilhas utilizando seus respectivos caminhos e visualizar os dados com `print()`.
-# - Não é possível utilizar `pd.merge()` para unir três ou mais DataFrames em uma única operação. 
-# A função trabalha com dois DataFrames por vez.
-# - Para integrar três planilhas, primeiro uno duas delas e, em seguida, 
-# utilizo o DataFrame resultante para fazer a integração com a terceira planilha.
 
 
 print(df_itens)
@@ -45,7 +35,7 @@ print(df_itens[df_itens['codigo'].isna()])
 df = df_itens.dropna(subset=['codigo', 'descricao'], how='all')
 print(df)
 
-print("======================================================")
+
 # print(df_itens[df_itens['codigo'].isna()])
 df = df_itens.dropna(subset=["codigo","descricao"], how="all")
 print(df)
