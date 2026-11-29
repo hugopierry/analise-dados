@@ -16,7 +16,7 @@
 - [ ] Identificar e tratar colunas redundantes.
 - [x] Verificar valores ausentes.
 - [x] Identificar e corrigir inconsistências.
-- [ ] Padronizar formatos e tipos de dados.
+- [X] Padronizar formatos e tipos de dados.
 
 ### 3. Análise exploratória dos dados (EDA)
 
