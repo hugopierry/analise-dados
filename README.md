@@ -12,10 +12,10 @@
 
 **Status: Em andamento**
 
-- [ ] Investigar e tratar dados duplicados.
+- [X] Investigar e tratar dados duplicados.
 - [ ] Identificar e tratar colunas redundantes.
-- [ ] Verificar valores ausentes.
-- [ ] Identificar e corrigir inconsistências.
+- [X] Verificar valores ausentes.
+- [X] Identificar e corrigir inconsistências.
 - [ ] Padronizar formatos e tipos de dados.
 
 
