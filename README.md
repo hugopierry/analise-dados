@@ -17,6 +17,7 @@
 - [x] Verificar valores ausentes.
 - [x] Identificar e corrigir inconsistências.
 - [X] Padronizar formatos e tipos de dados.
+- [ ] Unificar os scripts em um arquivo apenas, 'tratamento_dados.py'
 
 ### 3. Análise exploratória dos dados (EDA)
 
