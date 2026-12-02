@@ -6,7 +6,6 @@
 
 - [x] Importação das três planilhas utilizando Pandas.
 - [x] Leitura e visualização dos DataFrames.
-- [x] Integração inicial das planilhas utilizando `pd.merge()` para explorar os relacionamentos entre os dados.
 
 ### 2. Tratamento e preparação dos dados — 28/11/2026
 
@@ -17,7 +16,9 @@
 - [x] Verificar valores ausentes.
 - [x] Identificar e corrigir inconsistências.
 - [X] Padronizar formatos e tipos de dados.
+- [ ] Integração das planilhas utilizando `pd.merge()`
 - [ ] Unificar os scripts em um arquivo apenas, 'tratamento_dados.py'
+
 
 ### 3. Análise exploratória dos dados (EDA)
 
