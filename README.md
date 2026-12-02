@@ -4,20 +4,20 @@
 
 **Status: Concluído**
 
-- [x] Importação das três planilhas utilizando Pandas.
-- [x] Leitura e visualização dos DataFrames.
+- [X] Importação das três planilhas utilizando Pandas.
+- [X] Leitura e visualização dos DataFrames.
 
 ### 2. Tratamento e preparação dos dados — 28/11/2026
 
 **Status: Em andamento**
 
-- [x] Investigar e tratar dados duplicados.
+- [X] Investigar e tratar dados duplicados.
 - [ ] Identificar e tratar colunas redundantes.
-- [x] Verificar valores ausentes.
-- [x] Identificar e corrigir inconsistências.
+- [X] Verificar valores ausentes.
+- [X] Identificar e corrigir inconsistências.
 - [X] Padronizar formatos e tipos de dados.
 - [ ] Integração das planilhas utilizando `pd.merge()`
-- [ ] Unificar os scripts em um arquivo apenas, 'tratamento_dados.py'
+- [X] Unificar os scripts em um arquivo apenas, 'tratamento_dados.py'
 
 
 ### 3. Análise exploratória dos dados (EDA)
