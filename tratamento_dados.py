@@ -12,9 +12,12 @@ Fluxo do programa:
 
 import pandas as pd
 from pathlib import Path
+# Importa a a classe Path, que trabalha com caminhos de arquivos e pastas de maneira 
+# mais simples e organizada.
 
 pasta_tratados = Path(r"C:\Users\hugop\OneDrive\Desktop\Analise de Dados\dados_tratados")
 
+# importação de arquvivos e funções
 from tratamento_itens import tratar_itens
 from recebimento import tratar_recebimento
 from movimentacao import tratar_movimentacao
@@ -40,3 +43,6 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+# indica que se o arquivo estiver sendo executado de forma diretamente, o códiog a baixo
+# (main), será executado. 
