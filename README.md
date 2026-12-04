@@ -16,7 +16,7 @@
 - [X] Verificar valores ausentes.
 - [X] Identificar e corrigir inconsistências.
 - [X] Padronizar formatos e tipos de dados.
-- [ ] Integração das planilhas utilizando `pd.merge()`
+- [X] Integração das planilhas utilizando `pd.merge()`
 - [X] Unificar os scripts em um arquivo apenas, 'tratamento_dados.py'
 
 
