@@ -1,66 +1,51 @@
 
-
 import pandas as pd
 
 def tratar_itens():
-    df_itens = pd.read_excel(r"C:\Users\hugop\OneDrive\Desktop\Analise de Dados\dados_originais\itens.xlsx")
+    # 1. Leitura
+    df_itens = pd.read_excel(r"C:\Users\hugop\OneDrive\Desktop\Analise de Dados\dados_originais\itens.xlsx",dtype={"codigo":str},)
 
 
-    print(df_itens)
+    print("lido, quantidade de linhas e de colunas:", df_itens.shape)
 
-    valores_duplicado = df_itens.duplicated().sum()
-    print(f"\nValores duplicados: {valores_duplicado}")
+    # 2. Remove linhas sem código
+    df_itens = df_itens.dropna(subset=["codigo"])
+    print("sem vazios:", df_itens.shape)
 
-    valores_duplicado = df_itens[df_itens.duplicated(subset=["codigo"], keep=False)]
-    print(f"\nDados duplicados: {valores_duplicado}")
+    # 3. Padroniza texto
+    df_itens['codigo'] = df_itens['codigo'].str.strip()
+    df_itens["descricao"] = (
+        df_itens["descricao"]
+        .str.strip()
+        .str.upper()
+        .str.replace("ARROS","ARROZ")
+    )
+    print("padronizado:", df_itens.shape)
 
-    print("Removendo dados duplicados: ")
-    remov_duplic = df_itens.drop_duplicates(subset=["codigo"], keep="first")
-    print(remov_duplic)
+    # 4. Mantém só códigos numéricos
+    df_itens = df_itens[df_itens['codigo'].str.isdigit()] 
+    print("só códigos numéricos:", df_itens.shape)
 
-    print(df_itens.duplicated().sum())
+    # 5. Remove duplicatas
+    df_itens = df_itens.drop_duplicates(subset="codigo", keep="first")
+    print("sem duplicatas:", df_itens.shape)
 
-    print("Removendo dados ausentes: ")
-    remov_ausentes = df_itens.dropna(how="all")
-    print(remov_ausentes)
-
-    print(f"\nDados ausentes: {remov_ausentes}")
-    print(df_itens[df_itens.isna().any(axis=1)])
-    print(df_itens.dropna())
-
-
-    print("Dados numéricos:")
-    codigo_num = pd.to_numeric(df_itens['codigo'],errors='coerce')
-    print(codigo_num)
-
-    print(df_itens[df_itens['codigo'].isna()])
-    df = df_itens.dropna(subset=['codigo', 'descricao'], how='all')
-    print(df)
-
-
-    # print(df_itens[df_itens['codigo'].isna()])
-    df = df_itens.dropna(subset=["codigo","descricao"], how="all")
-    print(df)
-
-    remov = df_itens.dropna(subset=['descricao'], inplace=True)
-    print(remov)
-
-    print("resultado")
-    print(df_itens.isna().sum())
-
-    print("Planilha completa atualizada")
-    print(df_itens.to_string())
-
-    print("Removendo dados inconsistentes:")
-    df_itens.drop(index=[17,37], inplace= True)
-    print(df_itens.to_string())
-
-    print("Análise gerarl")
-    print(df_itens.info())
-
-    print("Reorganizando índices")
-    df_itens.reset_index(drop=True, inplace=True)
-    print(df_itens)
+    # 6. Reorganiza o índice
+    df_itens = df_itens.reset_index(drop= True)
 
     return df_itens
-    
+
+    # exemplo de saídas
+
+    # (33, 2) = (linhas, colunas)
+    # 33 = quantidade de linhas
+    # 2  = quantidade de colunas (codigo e descricao)
+
+
+
+
+
+
+
+
+

@@ -1,57 +1,42 @@
+
 import pandas as pd
 
 def tratar_movimentacao():
-    df_arquivo_movimentacao = pd.read_excel(r"C:\Users\hugop\OneDrive\Desktop\Analise de Dados\dados_originais\movimentacao.xlsx")
-    print(df_arquivo_movimentacao)
+    coluna_saida = "quantidade movimentada (saida)"
 
-    print("# tipos de dados")
-    print(df_arquivo_movimentacao.info())
+    # 1. Leitura
+    df_mov = pd.read_excel(r"C:\Users\hugop\OneDrive\Desktop\Analise de Dados\dados_originais\movimentacao.xlsx",
+    dtype={"codigo": str},)
 
-    print("# verificar duplicidade")
-    print(df_arquivo_movimentacao.duplicated().sum())
+    print("lido:", df_mov.shape)
 
-    print("# localizando dado duplicado")
-    print(df_arquivo_movimentacao.duplicated().sum())
+    # 2. Remove linhas sem código
+    df_mov = df_mov.dropna(subset=["codigo"])
+    print("sem vazio:", df_mov.shape)
 
+    # 3. Padroniza texto
+    df_mov["codigo"] = df_mov["codigo"].str.strip()
+    df_mov["descricao"] = df_mov["descricao"].str.strip().str.upper()
 
-    print("\nRemovendo dupliciade: ")
-    df_arquivo_movimentacao = df_arquivo_movimentacao.drop_duplicates()
-    print(df_arquivo_movimentacao)
+    # 4. Converte a quantidade de texto para número
+    df_mov[coluna_saida] = pd.to_numeric(
+        df_mov[coluna_saida].astype(str).str.replace("un", "",regex=False).str.strip(),
+        errors="coerce",
 
+    )
+    print("padronizado:", df_mov.shape)
 
-    print("# verificar duplicidade")
-    print(df_arquivo_movimentacao.duplicated().sum())
+    # 5. Mantém só códigos numéricos
+    df_mov = df_mov[df_mov['codigo'].str.isdigit()]
+    print("só códigos numéricos:", df_mov.shape)
 
-    print("Planilha atual:\n")
-    print(df_arquivo_movimentacao)
+    # 6. Remove duplicatas, ficando com a linha de maior saída
+    df_mov = df_mov.sort_values(coluna_saida, ascending =False)
+    # Com ascending=False, a linha de maior saída vem primeiro, e é ela que fica.
+    df_mov = df_mov.drop_duplicates(subset="codigo", keep="first")
+    print("sem duplicatas:", df_mov.shape)
 
-    df_arquivo_movimentacao = df_arquivo_movimentacao.dropna()
-    print(df_arquivo_movimentacao)
+    # 7. Organiza e reinicia o índice
+    df_mov = df_mov.sort_values("codigo").reset_index(drop=True)
 
-    df_arquivo_movimentacao = df_arquivo_movimentacao.drop(index=22)
-    print(df_arquivo_movimentacao)
-
-    df_arquivo_movimentacao = df_arquivo_movimentacao[df_arquivo_movimentacao['saldo']!= -85]
-    print(df_arquivo_movimentacao)
-
-    # padronizar dado específico
-    df_arquivo_movimentacao['quantidade movimentada (saida)']= (df_arquivo_movimentacao['quantidade movimentada (saida)'].astype(str).str.replace('un',' ', regex=False).str.strip())
-    
-
-    # converter para número
-    df_arquivo_movimentacao['quantidade movimentada (saida)']= pd.to_numeric(df_arquivo_movimentacao['quantidade movimentada (saida)'], errors='coerce')
-    print(df_arquivo_movimentacao)
-
-    df_arquivo_movimentacao = df_arquivo_movimentacao.drop(index=36)
-    print("="*60)
-    print("Planilha tratada")
-    print(df_arquivo_movimentacao)
-
-    print("Revisão")
-    print(df_arquivo_movimentacao.shape)
-    print(df_arquivo_movimentacao.info())
-    print(df_arquivo_movimentacao.isnull().sum())
-    print(df_arquivo_movimentacao.duplicated().sum())
-
-    df_arquivo_movimentacao.reset_index(drop=True, inplace=True)
-    return df_arquivo_movimentacao
+    return df_mov

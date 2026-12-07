@@ -33,6 +33,9 @@ def main():
     # O código só cria a 'dados_tratados' se ela não existir
     pasta_tratados.mkdir(exist_ok=True)
 
+    # O merge é usado com duas planilhas apenas, como possui três planilhas,
+    # é feito a unificação usando duas e depois é utilizado a unificada junto com uma nova,
+    # com isso, as três estarão unificadas
     df_integrado = pd.merge(
         itens,
         recebimento,
@@ -83,11 +86,12 @@ def main():
     movimentacao.to_excel(pasta_tratados/ "movimentacao_tratada.ods", index=False, engine="odf")
     print("\n" + "=" * 60)
 
+    # laço criado para imprimir detalhe dos itens das três planilhas, através do código que integra as três
     for nome, df in [('itens', itens), ("recebimento", recebimento), ("movimentação", movimentacao)]:
         print(nome, df.shape, df['codigo'].dtype)
 
     """ 2 - Junta as planilhas através do pd.merge() """
-    print("----------------------------")
+   
     # verificando colunas para saber como iniciar a integração com o merge
     print(itens.columns)
     print(recebimento.columns)
