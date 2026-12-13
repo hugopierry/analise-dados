@@ -30,17 +30,16 @@ print(df_recebimento.to_string())
 df_recebimento = df_recebimento.reset_index(drop=True)
 print(df_recebimento.to_string())
 
-print("=============================================")
-df_recebimento.loc[9, "quantidade recebida"] = 120
-print(df_recebimento.loc[9,"quantidade recebida"])
-df_recebimento.loc[12, "quantidade recebida"] = 0
-print(df_recebimento.loc[12,"quantidade recebida"])
-print("=============================================")
-print(df_recebimento.to_string())
-print(df_recebimento.loc[[9,12]])
+# reorganiza os índices
 df_recebimento = df_recebimento.dropna().reset_index(drop=True)
+
+
 print(df_recebimento[df_recebimento['quantidade recebida']==0])
+
+# removendo dado específico do índice 10
 df_recebimento = df_recebimento.drop(index=[10])
+
+# reseta ínidece 
 df_recebimento = df_recebimento.reset_index(drop=True)
 
 df_recebimento["data de recebimento"] = pd.to_datetime(
@@ -51,11 +50,14 @@ df_recebimento["data de recebimento"] = pd.to_datetime(
 ).dt.date
 
 print(df_recebimento[df_recebimento['data de recebimento'].isna()])
+# isna = função usada para identificar valores ausentes (nulos)
 
+# no lugar de lote s/l é alterado para lote '0'.
 df_recebimento['lote'] = df_recebimento['lote'].replace("s/l", 0)
 
 print(df_recebimento.to_string())
 
+# formatação de data e salvamento de planilha tratada
 df_recebimento["data de recebimento"] = pd.to_datetime(df_recebimento["data de recebimento"])
 
 with pd.ExcelWriter(r"C:\Users\hugop\OneDrive\Desktop\Analise de Dados\dados_tratados\recebimento_tratado.xlsx", date_format="DD-MM-YYYY",datetime_format="DD-MM-YYYY") as writer:
@@ -63,8 +65,5 @@ with pd.ExcelWriter(r"C:\Users\hugop\OneDrive\Desktop\Analise de Dados\dados_tra
 
 
 
-
-
-
-print("Planilha 'recebimento' tratada e salva com sucesso!")
+print("\nPlanilha 'recebimento' tratada e salva com sucesso!")
 
