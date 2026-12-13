@@ -12,7 +12,7 @@
 **Status: Em andamento**
 
 - [X] Investigar e tratar dados duplicados.
-- [ ] Identificar e tratar colunas redundantes.
+- [X] Identificar e tratar colunas redundantes.
 - [X] Verificar valores ausentes.
 - [X] Identificar e corrigir inconsistências.
 - [X] Padronizar formatos e tipos de dados.
@@ -50,9 +50,9 @@ analise-dados/
 ├── dados_originais/
 ├── dados_tratados/
 ├── tratamento_itens.py
-├── tratamento_recebimento.py
-├── tratamento_movimentacao.py
-|── tratamento_dados.py
+├── recebimento.py
+├── movimentacao.py
+|── main.py
 └── README.md
 ```
 
