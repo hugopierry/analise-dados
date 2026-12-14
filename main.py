@@ -8,8 +8,6 @@ consolidando as informações em uma única planilha.
 
 import pandas as pd
 
-
-
 itens = pd.read_excel(r"C:\Users\hugop\OneDrive\Desktop\Analise de Dados\dados_tratados\itens_tratados.ods")
 rcb = pd.read_excel(r"C:\Users\hugop\OneDrive\Desktop\Analise de Dados\dados_tratados\recebimento_tratado.xlsx")
 mov = pd.read_excel(r"C:\Users\hugop\OneDrive\Desktop\Analise de Dados\dados_tratados\movimentacao_tratada.ods")
@@ -45,4 +43,42 @@ print(df_rcb)
 df_rcb_s = df_rcb.groupby(["codigo", "descricao"], as_index=False)["quantidade recebida"].sum()
 print(df_rcb_s)
 
-# print(df_rcb_s[df_rcb_s["codigo"] == 7896001])
+
+# removendo dado incorreto
+df_rcb_s = df_rcb_s[df_rcb_s["descricao"] !="ITEM NAO CADASTRADO"]
+# soma os recebimentos por código (NOVO)
+df_rcb_s = df_rcb_s.groupby("codigo",as_index=False)["quantidade recebida"].sum()
+print(df_rcb_s)
+
+# aplicando o MERGE 
+print("\n\nUnindo planilha:")
+
+unificacao_planilha = pd.merge(df_itens, df_rcb_s[["codigo" , "quantidade recebida"]], on="codigo",how="outer")
+print(unificacao_planilha)
+
+print(unificacao_planilha[unificacao_planilha.isna().any(axis=1)])
+
+unificacao_planilha = unificacao_planilha[unificacao_planilha["quantidade recebida"].notna()]
+
+unificacao_planilha["descricao"] = unificacao_planilha["descricao"].fillna("Verificar descrição correta")
+
+print(unificacao_planilha)
+
+
+print("\n\nPlanilha final:")
+# unindo a planilha unificada com a de movimentação
+unificacao_planilha = pd.merge(unificacao_planilha,mov[["codigo", "quantidade movimentada (saida)"]],on="codigo",how="left")
+
+# trocar valores vazios por 0
+unificacao_planilha["quantidade movimentada (saida)"] =unificacao_planilha[  "quantidade movimentada (saida)"].fillna(0)
+
+# calcular o saldo
+unificacao_planilha["variacao por periodo"] = unificacao_planilha["quantidade recebida"] - unificacao_planilha["quantidade movimentada (saida)"]
+
+
+print(unificacao_planilha)
+
+
+
+
+
