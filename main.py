@@ -8,10 +8,13 @@ consolidando as informações em uma única planilha.
 
 import pandas as pd
 
+# importação de planilhas:
+# itens, recebimento e movimentação.
 itens = pd.read_excel(r"C:\Users\hugop\OneDrive\Desktop\Analise de Dados\dados_tratados\itens_tratados.ods")
 rcb = pd.read_excel(r"C:\Users\hugop\OneDrive\Desktop\Analise de Dados\dados_tratados\recebimento_tratado.xlsx")
 mov = pd.read_excel(r"C:\Users\hugop\OneDrive\Desktop\Analise de Dados\dados_tratados\movimentacao_tratada.ods")
 
+# resumo de planilhas
 print("Itens:")
 print(itens)
 print()
@@ -35,6 +38,7 @@ print(mov.head())
 df_itens = itens.drop_duplicates(subset="codigo")
 print(df_itens.shape)
 
+# ajuste de dado específico
 df_rcb = rcb.copy()
 df_rcb["quantidade recebida"] =  df_rcb["quantidade recebida"].astype(str).str.replace(" un","").astype(int)
 print(df_rcb)
@@ -43,12 +47,13 @@ print(df_rcb)
 df_rcb_s = df_rcb.groupby(["codigo", "descricao"], as_index=False)["quantidade recebida"].sum()
 print(df_rcb_s)
 
-
 # removendo dado incorreto
 df_rcb_s = df_rcb_s[df_rcb_s["descricao"] !="ITEM NAO CADASTRADO"]
+
 # soma os recebimentos por código (NOVO)
 df_rcb_s = df_rcb_s.groupby("codigo",as_index=False)["quantidade recebida"].sum()
 print(df_rcb_s)
+# nesse código, é agrupado os valores repetidos do mesmo código
 
 # aplicando o MERGE 
 print("\n\nUnindo planilha:")
@@ -56,10 +61,12 @@ print("\n\nUnindo planilha:")
 unificacao_planilha = pd.merge(df_itens, df_rcb_s[["codigo" , "quantidade recebida"]], on="codigo",how="outer")
 print(unificacao_planilha)
 
+# localiza e exibi linhas em branco
 print(unificacao_planilha[unificacao_planilha.isna().any(axis=1)])
 
 unificacao_planilha = unificacao_planilha[unificacao_planilha["quantidade recebida"].notna()]
 
+# preenche a célula vazia com 'Verificar descrição correta'
 unificacao_planilha["descricao"] = unificacao_planilha["descricao"].fillna("Verificar descrição correta")
 
 print(unificacao_planilha)
