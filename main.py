@@ -78,7 +78,8 @@ unificacao_planilha["variacao por periodo"] = unificacao_planilha["quantidade re
 
 print(unificacao_planilha)
 
+dados_tratados = unificacao_planilha.to_excel(r"C:\Users\hugop\OneDrive\Desktop\Analise de Dados\dados_tratados\relatorio_entradas_saidas.ods", index= False)
 
-
+print("Planilhas tratadas com sucesso!")
 
 
