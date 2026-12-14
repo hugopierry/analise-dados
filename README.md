@@ -9,7 +9,7 @@
 
 ### 2. Tratamento e preparação dos dados — 28/11/2026
 
-**Status: Em andamento**
+**Status: Concluído**
 
 - [X] Investigar e tratar dados duplicados.
 - [X] Identificar e tratar colunas redundantes.
