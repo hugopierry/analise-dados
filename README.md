@@ -22,13 +22,13 @@
 
 ### 3. Análise exploratória dos dados (EDA)
 
-**Status: Pendente**
+**Status: Em andamento**
 
-- [ ] Gerar estatísticas descritivas.
-- [ ] Calcular média, mediana e desvio padrão.
+- [X] Gerar estatísticas descritivas.
+- [X] Calcular média, mediana e desvio padrão.
 - [ ] Analisar correlações entre variáveis.
 - [ ] Investigar a distribuição dos dados.
-- [ ] Interpretar os resultados encontrados.
+- [X] Interpretar os resultados encontrados.
 
 ### 4. Visualização e apresentação dos resultados
 
