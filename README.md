@@ -4,31 +4,35 @@
 
 **Status: Concluído**
 
-- [X] Importação das três planilhas utilizando Pandas.
-- [X] Leitura e visualização dos DataFrames.
+- [x] Importação das três planilhas utilizando Pandas.
+- [x] Leitura e visualização dos DataFrames.
 
 ### 2. Tratamento e preparação dos dados — 28/11/2026
 
 **Status: Concluído**
 
-- [X] Investigar e tratar dados duplicados.
-- [X] Identificar e tratar colunas redundantes.
-- [X] Verificar valores ausentes.
-- [X] Identificar e corrigir inconsistências.
-- [X] Padronizar formatos e tipos de dados.
-- [X] Integração das planilhas utilizando `pd.merge()`
-- [X] Unificar os scripts em um arquivo apenas, 'tratamento_dados.py'
-
+- [x] Investigar e tratar dados duplicados.
+- [x] Identificar e tratar colunas redundantes.
+- [x] Verificar valores ausentes.
+- [x] Identificar e corrigir inconsistências.
+- [x] Padronizar formatos e tipos de dados.
+- [x] Integração das planilhas utilizando `pd.merge()`.
+- [x] Unificar os scripts em um arquivo apenas: `tratamento_dados.py`.
 
 ### 3. Análise exploratória dos dados (EDA)
 
 **Status: Em andamento**
 
-- [X] Gerar estatísticas descritivas.
-- [X] Calcular média, mediana e desvio padrão.
+- [x] Gerar estatísticas descritivas utilizando `describe()`.
+- [x] Calcular média, mediana e desvio padrão.
+- [x] Identificar os itens com maiores variações de estoque.
+- [x] Investigar a influência de valores extremos sobre a média.
+- [x] Calcular quartis e amplitude interquartil (IQR).
+- [x] Interpretar os primeiros resultados estatísticos.
+- [ ] Identificar e investigar possíveis outliers pelo método IQR.
 - [ ] Analisar correlações entre variáveis.
 - [ ] Investigar a distribuição dos dados.
-- [X] Interpretar os resultados encontrados.
+- [ ] Investigar variações negativas e possíveis causas operacionais.
 
 ### 4. Visualização e apresentação dos resultados
 
@@ -52,7 +56,8 @@ analise-dados/
 ├── tratamento_itens.py
 ├── recebimento.py
 ├── movimentacao.py
-|── main.py
+├── main.py
+├── eda.py
 └── README.md
 ```
 

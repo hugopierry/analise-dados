@@ -1,5 +1,6 @@
 import pandas as pd
 from pathlib import Path
+import matplotlib.pyplot as plt
 
 # caminho da base integrada
 caminho = Path("dados_tratados/dados_tratados.ods")
@@ -72,8 +73,74 @@ with pd.ExcelWriter("analises.ods") as writer:
     maior_1000.to_excel(writer, sheet_name="Item maior que 1000 unidades", index=False)
 
 
+# Investigação 5 — Correlação entre variáveis
+
+colunas_numericas = df.select_dtypes(include="number")
+colunas_numericas = colunas_numericas.drop(columns=["codigo"])
+correlacao =  colunas_numericas.corr()
+print("\nMatriz de correlação:")
+print(correlacao)
+
+#- select_dtypes() seleciona as colunas numéricas.
+# - .corr() calcula a correlação entre essas colunas.
+# - A matriz permite investigar se duas variáveis apresentam comportamentos relacionados.
+
+# Investigação 6 — Distribuição dos dados
+
+distribuicao = df[["descricao","variacao por periodo"]]
+print(distribuicao) 
+
+# Etapa A — Ordenar os produtos
+distribuicao = distribuicao.sort_values(
+    by="variacao por periodo",
+    ascending=False
+)
+# O argumento ascending=False organiza do maior para o menor.
+print(distribuicao)
+
+# Etapa B — Calcular estatísticas
+print(distribuicao["variacao por periodo"].describe())
+
+# Etapa C — Criar um histograma
+
+# plt.hist(
+#     df["variacao por periodo"],
+#     bins=10
+# )
+
+# plt.title("Distribuição da variação por produto")
+# plt.xlabel("Variação por período")
+# plt.ylabel("Quantidade de produtos")
+
+# plt.show()
+
+# Investigação 7 — Comparação entre média e mediana
+
+"""- Qual é a média da variação?
+- Qual é a mediana?
+- Existe uma diferença expressiva entre elas?"""
+
+print("Qual é a média da variação?")
+media = df["variacao por periodo"].mean()
+mediana = df["variacao por periodo"].median()
+
+print("Média de variação?")
+print(f"Média da variação por período: {media:.2f} unidades.")
+print(f"Mediana: {mediana:.2f} unidades.")
+
+print("\n\nTop 10 itens com maiores variações:")
+maiores_variacoes = df.nlargest(10, "variacao por periodo")
+
+print(maiores_variacoes[["codigo", "descricao", "variacao por periodo"]])
+
+print("# Média sem o maior valor de variação")
+df_sem_maior = df[df["variacao por periodo"]!= df["variacao por periodo"].max()]
+
+media_sem_maior = df_sem_maior["variacao por periodo"].mean()
+print(f"Média original:{media:.2f}")
+print(f"Média sem o maior valor: {media_sem_maior:.2f}")
 
 
-
+print(df["variacao por periodo"].describe())
 
 
